@@ -25,6 +25,7 @@
             <div class="nav-actions">
                 <button class="icon-btn"><i data-lucide="search"></i></button>
                 <button class="icon-btn"><i data-lucide="shopping-bag"></i></button>
+                <button class="icon-btn mobile-menu-btn" aria-label="Toggle Menu"><i data-lucide="menu"></i></button>
             </div>
         </div>
     </nav>
@@ -166,6 +167,30 @@
             } else {
                 navbar.classList.remove('scrolled');
             }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const mobileIcon = mobileBtn.querySelector('i');
+
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                mobileIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
         });
     </script>
 </body>

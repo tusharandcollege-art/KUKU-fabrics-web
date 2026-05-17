@@ -82,9 +82,14 @@ a {
 }
 
 .logo img {
-    height: 40px;
+    height: 80px;
     width: auto;
     object-fit: contain;
+    transition: height 0.3s ease;
+}
+
+.navbar.scrolled .logo img {
+    height: 60px;
 }
 
 .nav-links {
@@ -137,6 +142,10 @@ a {
 
 .icon-btn:hover {
     color: var(--accent-gold);
+}
+
+.mobile-menu-btn {
+    display: none;
 }
 
 /* Buttons */
@@ -562,8 +571,39 @@ footer {
 }
 
 @media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+        z-index: 1001;
+    }
+    
     .nav-links {
-        display: none; /* Add a hamburger menu for mobile in a real app */
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        max-width: 300px;
+        background-color: var(--bg-light);
+        flex-direction: column;
+        padding-top: 120px;
+        padding-left: 2rem;
+        gap: 2rem;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 1px solid var(--border-color);
+        z-index: -1;
+    }
+
+    .nav-links.active {
+        right: 0;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .logo img {
+        height: 60px;
+    }
+    
+    .navbar.scrolled .logo img {
+        height: 45px;
     }
     
     .hero h1 {
